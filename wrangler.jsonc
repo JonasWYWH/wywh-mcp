@@ -10,7 +10,7 @@
   "vars": {
     // Adressen som MCP-klienter ansluter till. Byt till din deployade URL,
     // t.ex. https://wywh-mcp.<ditt-subdomän>.workers.dev/mcp
-    "MCP_RESOURCE": "http://localhost:8788/mcp",
+    "MCP_RESOURCE": "https://wywh-mcp.jonas-modin.workers.dev/mcp",
     // GitHub-användarnamn som får logga in, kommaseparerade.
     "ALLOWED_GITHUB_LOGINS": "JonasWYWH",
     // Search Console-egendom som används när inget siteUrl anges.

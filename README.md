@@ -43,8 +43,8 @@ Klistra in `id` som skrivs ut i `wrangler.jsonc` under `kv_namespaces` (ersätt 
 npx wrangler deploy
 ```
 
-Notera adressen, t.ex. `https://wywh-mcp.<subdomän>.workers.dev`. Sätt `MCP_RESOURCE` i `wrangler.jsonc`
-till `https://wywh-mcp.<subdomän>.workers.dev/mcp`.
+Notera adressen, t.ex. `https://wywh-mcp.jonas-modin.workers.dev`. Sätt `MCP_RESOURCE` i `wrangler.jsonc`
+till `https://wywh-mcp.jonas-modin.workers.dev/mcp`.
 
 Kontrollera också `GSC_DEFAULT_SITE`: `sc-domain:wishyouwerehere.se` för en domänegendom eller
 `https://www.wishyouwerehere.se/` för en URL-egendom (exakt som i Search Console).
@@ -53,8 +53,8 @@ Kontrollera också `GSC_DEFAULT_SITE`: `sc-domain:wishyouwerehere.se` för en do
 
 GitHub → Settings → Developer settings → [OAuth Apps](https://github.com/settings/developers) → New OAuth App:
 
-- Homepage URL: `https://wywh-mcp.<subdomän>.workers.dev`
-- Authorization callback URL: `https://wywh-mcp.<subdomän>.workers.dev/callback`
+- Homepage URL: `https://wywh-mcp.jonas-modin.workers.dev`
+- Authorization callback URL: `https://wywh-mcp.jonas-modin.workers.dev/callback`
 
 Skapa en client secret.
 
@@ -85,7 +85,7 @@ npx wrangler deploy
 claude.ai → Inställningar → Connectors → **Lägg till anpassad connector**:
 
 - Namn: `wywh-mcp`
-- URL: `https://wywh-mcp.<subdomän>.workers.dev/mcp`
+- URL: `https://wywh-mcp.jonas-modin.workers.dev/mcp`
 
 Klicka Anslut, logga in med GitHub och godkänn. Connectorn finns sedan i alla klienter.
 

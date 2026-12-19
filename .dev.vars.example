@@ -1,0 +1,6 @@
+# Kopiera till .dev.vars för lokal körning med `npm run dev`. Checka aldrig in .dev.vars.
+GITHUB_CLIENT_ID=
+GITHUB_CLIENT_SECRET=
+COOKIE_ENCRYPTION_KEY=
+# Hela tjänstekontots JSON på en rad
+GOOGLE_SERVICE_ACCOUNT_JSON=

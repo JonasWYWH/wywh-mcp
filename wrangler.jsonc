@@ -1,0 +1,45 @@
+/**
+ * Wrangler-konfiguration: https://developers.cloudflare.com/workers/wrangler/configuration/
+ */
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "wywh-mcp",
+  "main": "src/index.ts",
+  "compatibility_date": "2025-03-10",
+  "compatibility_flags": ["nodejs_compat"],
+  "vars": {
+    // Adressen som MCP-klienter ansluter till. Byt till din deployade URL,
+    // t.ex. https://wywh-mcp.<ditt-subdomän>.workers.dev/mcp
+    "MCP_RESOURCE": "http://localhost:8788/mcp",
+    // GitHub-användarnamn som får logga in, kommaseparerade.
+    "ALLOWED_GITHUB_LOGINS": "JonasWYWH",
+    // Search Console-egendom som används när inget siteUrl anges.
+    // Domänegendom: "sc-domain:wishyouwerehere.se", URL-egendom: "https://www.wishyouwerehere.se/"
+    "GSC_DEFAULT_SITE": "sc-domain:wishyouwerehere.se"
+  },
+  /**
+   * Hemligheter (läggs in med `npx wrangler secret put NAMN`):
+   *   GITHUB_CLIENT_ID, GITHUB_CLIENT_SECRET, COOKIE_ENCRYPTION_KEY,
+   *   GOOGLE_SERVICE_ACCOUNT_JSON
+   */
+  "kv_namespaces": [
+    {
+      "binding": "OAUTH_KV",
+      "id": "<Lägg-in-KV-ID>"
+    }
+  ],
+  "observability": {
+    "enabled": true
+  },
+  "dev": {
+    "port": 8788
+  },
+  "secrets": {
+    "required": [
+      "GITHUB_CLIENT_ID",
+      "GITHUB_CLIENT_SECRET",
+      "COOKIE_ENCRYPTION_KEY",
+      "GOOGLE_SERVICE_ACCOUNT_JSON"
+    ]
+  }
+}

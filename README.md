@@ -37,50 +37,41 @@ npx wrangler kv namespace create OAUTH_KV
 
 Klistra in `id` som skrivs ut i `wrangler.jsonc` under `kv_namespaces` (ersätt `<Lägg-in-KV-ID>`).
 
-### 2. Första deploy (för att få URL:en)
+### 2. GitHub OAuth-app
 
-```bash
-npx wrangler deploy
-```
-
-Notera adressen, t.ex. `https://wywh-mcp.jonas-modin.workers.dev`. Sätt `MCP_RESOURCE` i `wrangler.jsonc`
-till `https://wywh-mcp.jonas-modin.workers.dev/mcp`.
-
-Kontrollera också `GSC_DEFAULT_SITE`: `sc-domain:wishyouwerehere.se` för en domänegendom eller
-`https://www.wishyouwerehere.se/` för en URL-egendom (exakt som i Search Console).
-
-### 3. GitHub OAuth-app
-
-GitHub → Settings → Developer settings → [OAuth Apps](https://github.com/settings/developers) → New OAuth App:
+GitHub → Settings → Developer settings → [OAuth Apps](https://github.com/settings/applications/new) → New OAuth App:
 
 - Homepage URL: `https://wywh-mcp.jonas-modin.workers.dev`
 - Authorization callback URL: `https://wywh-mcp.jonas-modin.workers.dev/callback`
 
 Skapa en client secret.
 
-### 4. Hemligheter
+### 3. Första deploy med hemligheter
+
+En ny Worker kan inte få hemligheter via `wrangler secret put` innan den finns, så första gången skickas de med deployen:
 
 ```bash
-npx wrangler secret put GITHUB_CLIENT_ID
-npx wrangler secret put GITHUB_CLIENT_SECRET
-openssl rand -hex 32 | npx wrangler secret put COOKIE_ENCRYPTION_KEY
-npx wrangler secret put GOOGLE_SERVICE_ACCOUNT_JSON < /sökväg/till/tjänstekonto.json
+node scripts/make-secrets.mjs          # frågar efter client id, secret och sökväg till tjänstekontots JSON
+npx wrangler deploy --secrets-file secrets.json
+rm secrets.json
 ```
 
-Lägg aldrig JSON-nyckeln i repot.
+`secrets.json` är git-ignorerad, men ta bort den direkt efter deployen. Senare ändringar av en hemlighet görs med
+`npx wrangler secret put NAMN`. Vanliga deployer därefter är bara `npx wrangler deploy`.
+
+Kontrollera `GSC_DEFAULT_SITE` i `wrangler.jsonc`: `sc-domain:wishyouwerehere.se` för en domänegendom eller
+`https://www.wishyouwerehere.se/` för en URL-egendom (exakt som i Search Console).
+
+### 4. Kontrollera
+
+Öppna `https://wywh-mcp.jonas-modin.workers.dev/.well-known/oauth-authorization-server`. Du ska se JSON, inte en 404-sida.
 
 ### 5. Ge tjänstekontot åtkomst i Search Console
 
 Search Console → egendomen → Inställningar → Användare och behörigheter → Lägg till användare:
 tjänstekontots `client_email`, behörighet **Fullständig** (räcker för sökanalys, URL-inspektion och sitemaps).
 
-### 6. Deploya igen
-
-```bash
-npx wrangler deploy
-```
-
-### 7. Lägg till i claude.ai
+### 6. Lägg till i claude.ai
 
 claude.ai → Inställningar → Connectors → **Lägg till anpassad connector**:
 
